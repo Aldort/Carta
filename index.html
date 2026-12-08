@@ -44,23 +44,20 @@
     #ambient-canvas { z-index: 1; }
     #burst-canvas { z-index: 90; }
 
-    /* Tulipanes en esquinas */
     .corner-tulip-img {
       position: fixed;
       z-index: 5;
       pointer-events: none;
-      width: 122px;
-      height: 122px;
+      width: 118px;
+      height: 118px;
       object-fit: contain;
       mix-blend-mode: multiply;
-      filter: drop-shadow(0 6px 10px rgba(142, 40, 73, 0.14));
     }
     .tl-img { top: 4px; left: 4px; }
     .tr-img { top: 4px; right: 4px; transform: scaleX(-1); }
     .bl-img { bottom: 4px; left: 4px; transform: scaleY(-1); }
     .br-img { bottom: 4px; right: 4px; transform: scale(-1, -1); }
 
-    /* Pantalla de bloqueo */
     #lock-screen {
       position: fixed;
       inset: 0;
@@ -295,22 +292,20 @@
       color: #6e213b;
     }
 
-    /* Stickers de Snoopy */
     .snoopy-photo {
       position: absolute;
       z-index: 4;
-      width: 96px;
-      height: 96px;
+      width: 92px;
+      height: 92px;
       object-fit: contain;
       mix-blend-mode: multiply;
-      filter: drop-shadow(0 6px 10px rgba(142, 40, 73, 0.18));
       animation: floatSticker 3.2s ease-in-out infinite;
     }
 
-    .st-top-left { top: -54px; left: -14px; }
-    .st-top-right { top: -54px; right: -14px; animation-delay: 0.6s; }
-    .st-bot-left { bottom: -54px; left: -12px; animation-delay: 1.1s; }
-    .st-bot-right { bottom: -54px; right: -12px; animation-delay: 0.4s; }
+    .st-top-left { top: -52px; left: -14px; }
+    .st-top-right { top: -52px; right: -14px; animation-delay: 0.6s; }
+    .st-bot-left { bottom: -52px; left: -12px; animation-delay: 1.1s; }
+    .st-bot-right { bottom: -52px; right: -12px; animation-delay: 0.4s; }
 
     @keyframes floatSticker {
       0%, 100% { transform: translateY(0) rotate(-3deg); }
@@ -433,7 +428,6 @@
       font-weight: 500;
     }
 
-    /* Gran final con Snoopy detrás y corazón de 3 millones */
     .finale-wrapper {
       position: relative;
       width: 340px;
@@ -448,11 +442,10 @@
     .snoopy-behind-photo {
       position: absolute;
       top: -6px;
-      width: 185px;
-      height: 185px;
+      width: 180px;
+      height: 180px;
       object-fit: contain;
       mix-blend-mode: multiply;
-      filter: drop-shadow(0 8px 14px rgba(142, 40, 73, 0.18));
       z-index: 1;
       animation: peekSnoopy 2.8s ease-in-out infinite;
     }
@@ -478,7 +471,6 @@
       height: 100%;
       object-fit: contain;
       mix-blend-mode: multiply;
-      filter: drop-shadow(0 14px 24px rgba(201, 74, 114, 0.28));
     }
 
     @keyframes heartbeatSlow {
@@ -486,7 +478,6 @@
       50% { transform: scale(1.04); }
     }
 
-    /* Modal QR Corazón */
     #qr-modal {
       display: none;
       position: fixed;
@@ -559,17 +550,15 @@
 </head>
 <body>
 
-  <!-- Música de Hombres G -->
   <audio id="bg-music" src="te-quiero.mp3" loop preload="auto"></audio>
 
   <canvas id="ambient-canvas"></canvas>
   <canvas id="burst-canvas"></canvas>
 
-  <!-- Tulipanes en esquinas -->
-  <img class="corner-tulip-img tl-img" src="tulipan.png" alt="Tulipán" onerror="this.style.display='none'">
-  <img class="corner-tulip-img tr-img" src="tulipan.png" alt="Tulipán" onerror="this.style.display='none'">
-  <img class="corner-tulip-img bl-img" src="tulipan.png" alt="Tulipán" onerror="this.style.display='none'">
-  <img class="corner-tulip-img br-img" src="tulipan.png" alt="Tulipán" onerror="this.style.display='none'">
+  <img class="corner-tulip-img tl-img" src="tulipan.png" alt="Tulipán">
+  <img class="corner-tulip-img tr-img" src="tulipan.png" alt="Tulipán">
+  <img class="corner-tulip-img bl-img" src="tulipan.png" alt="Tulipán">
+  <img class="corner-tulip-img br-img" src="tulipan.png" alt="Tulipán">
 
   <div class="top-controls" id="top-controls">
     <button class="mini-btn" id="btn-qr" title="Ver QR en forma de corazón">💖</button>
@@ -613,8 +602,8 @@
     <section class="section-step">
       <div class="note-wrapper">
         <div class="washi-tape"></div>
-        <img class="snoopy-photo st-top-left" src="snoopy-sticker.png" alt="Snoopy" onerror="this.style.display='none'">
-        <img class="snoopy-photo st-bot-right" src="snoopy-sticker.png" alt="Snoopy" onerror="this.style.display='none'">
+        <img class="snoopy-photo st-top-left" src="snoopy-sticker.png" alt="Snoopy">
+        <img class="snoopy-photo st-bot-right" src="snoopy-sticker.png" alt="Snoopy">
         <div class="note-card">
           <p class="quote-text">
             “Odio la distancia sabes?<br>
@@ -635,8 +624,8 @@
     <section class="section-step">
       <div class="note-wrapper">
         <div class="washi-tape" style="transform: translateX(-50%) rotate(2deg);"></div>
-        <img class="snoopy-photo st-top-right" src="snoopy-sticker.png" alt="Snoopy" onerror="this.style.display='none'">
-        <img class="snoopy-photo st-bot-left" src="snoopy-sticker.png" alt="Snoopy" onerror="this.style.display='none'">
+        <img class="snoopy-photo st-top-right" src="snoopy-sticker.png" alt="Snoopy">
+        <img class="snoopy-photo st-bot-left" src="snoopy-sticker.png" alt="Snoopy">
         <div class="note-card">
           <p class="quote-text">
             “El atardecer y tú se parecen más de lo que crees.<br><br>
@@ -653,8 +642,8 @@
     <section class="section-step">
       <div class="note-wrapper">
         <div class="washi-tape"></div>
-        <img class="snoopy-photo st-top-left" src="snoopy-sticker.png" alt="Snoopy" onerror="this.style.display='none'">
-        <img class="snoopy-photo st-bot-right" src="snoopy-sticker.png" alt="Snoopy" onerror="this.style.display='none'">
+        <img class="snoopy-photo st-top-left" src="snoopy-sticker.png" alt="Snoopy">
+        <img class="snoopy-photo st-bot-right" src="snoopy-sticker.png" alt="Snoopy">
         <div class="note-card">
           <p class="quote-text">
             “Volvería a vivir todas las partes feas de mi vida si eso me lleva a <strong>encontrarte de nuevo</strong>.<br><br>
@@ -694,9 +683,9 @@
 
     <section class="section-step">
       <div class="finale-wrapper">
-        <img class="snoopy-behind-photo" src="snoopy-final.png" alt="Snoopy" onerror="this.style.display='none'">
+        <img class="snoopy-behind-photo" src="snoopy-final.png" alt="Snoopy">
         <div class="big-heart-photo-box">
-          <img src="corazon-3m.png" alt="¡Te amo 3 millones!" onerror="this.style.display='none'">
+          <img src="corazon-3m.png" alt="¡Te amo 3 millones!">
         </div>
       </div>
     </section>
@@ -925,57 +914,19 @@
 
     const bgMusic = document.getElementById("bg-music");
     const musicBtn = document.getElementById("btn-music");
-    let audioCtx = null;
     let isPlaying = false;
-    let fallbackInterval = null;
-
-    function playFallbackNote(freq, duration) {
-      if (!audioCtx || !isPlaying) return;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.07, audioCtx.currentTime + 0.08);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + duration);
-    }
-
-    function startFallbackMelody() {
-      if (fallbackInterval) return;
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const melody = [523.25, 659.25, 783.99, 659.25, 493.88, 659.25, 783.99, 659.25];
-      let idx = 0;
-      playFallbackNote(melody[idx++], 1.1);
-      fallbackInterval = setInterval(() => {
-        if (!isPlaying) return;
-        playFallbackNote(melody[idx % melody.length], 1.1);
-        idx++;
-      }, 680);
-    }
 
     function startRomanticMusic() {
-      if (isPlaying) return;
       isPlaying = true;
       musicBtn.textContent = "🎵";
-
-      bgMusic.play().catch(() => {
-        startFallbackMelody();
-      });
+      bgMusic.play().catch(() => {});
     }
-
-    bgMusic.addEventListener("error", () => {
-      if (isPlaying) startFallbackMelody();
-    });
 
     musicBtn.addEventListener("click", () => {
       if (!isPlaying) {
         isPlaying = true;
         musicBtn.textContent = "🎵";
-        bgMusic.play().catch(() => startFallbackMelody());
+        bgMusic.play().catch(() => {});
       } else {
         isPlaying = false;
         musicBtn.textContent = "🔇";
