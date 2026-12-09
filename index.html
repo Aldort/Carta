@@ -111,7 +111,7 @@
       position: fixed;
       z-index: 4;
       pointer-events: none;
-      background: rgba(255, 250, 245, 0.92);
+      background: rgba(255, 250, 245, 0.94);
       border: 1.5px solid #f7b8cc;
       color: var(--rose-deep);
       font-family: 'Dancing Script', cursive;
@@ -338,7 +338,6 @@
       transform: translateY(0) scale(1);
     }
 
-    /* Separación extra para que el Snoopy grande no choque con la notita */
     .note-wrapper {
       position: relative;
       width: 100%;
@@ -681,9 +680,11 @@
     <span class="heart-beat-float" style="top: 88%; right: 24%; animation-delay: 2.1s;">💕</span>
   </div>
 
-  <div class="flying-mini-note" style="top: 18%; left: 10%; animation-delay: 0s;" aria-hidden="true">hoy te ves más linda de lo normal ✨</div>
-  <div class="flying-mini-note" style="top: 56%; right: 8%; animation-delay: 2.2s;" aria-hidden="true">gracias por estar en mi vida 🌹</div>
-  <div class="flying-mini-note" style="top: 78%; left: 12%; animation-delay: 4.1s;" aria-hidden="true">me haces muy feliz 💕</div>
+  <div class="flying-mini-note" style="top: 16%; left: 8%; animation-delay: 0s;" aria-hidden="true">hoy te ves más linda de lo normal ✨</div>
+  <div class="flying-mini-note" style="top: 34%; right: 7%; animation-delay: 1.4s;" aria-hidden="true">gracias por estar en mi vida 🌹</div>
+  <div class="flying-mini-note" style="top: 54%; left: 7%; animation-delay: 2.8s;" aria-hidden="true">me haces muy feliz 💕</div>
+  <div class="flying-mini-note" style="top: 72%; right: 8%; animation-delay: 4.1s;" aria-hidden="true">cada momento contigo vale oro 🌷</div>
+  <div class="flying-mini-note" style="top: 86%; left: 10%; animation-delay: 5.3s;" aria-hidden="true">siempre en mi mente 💖</div>
 
   <img class="corner-tulip-img tl-1" src="tulipan.png" alt="Tulipán">
   <img class="corner-tulip-img tl-2" src="tulipan.png" alt="Tulipán">
@@ -1103,12 +1104,12 @@
     function traceHeartPath(ctx) {
       ctx.beginPath();
       ctx.moveTo(260, 472);
-      ctx.bezierCurveTo(260, 472, 32, 322, 32, 162);
-      ctx.bezierCurveTo(32, 68, 108, 22, 182, 22);
-      ctx.bezierCurveTo(224, 22, 250, 48, 260, 76);
-      ctx.bezierCurveTo(270, 48, 296, 22, 338, 22);
-      ctx.bezierCurveTo(412, 22, 488, 68, 488, 162);
-      ctx.bezierCurveTo(488, 322, 260, 472, 260, 472);
+      ctx.bezierCurveTo(260, 472, 24, 318, 24, 158);
+      ctx.bezierCurveTo(24, 62, 104, 18, 180, 18);
+      ctx.bezierCurveTo(224, 18, 250, 46, 260, 76);
+      ctx.bezierCurveTo(270, 46, 296, 18, 340, 18);
+      ctx.bezierCurveTo(416, 18, 496, 62, 496, 158);
+      ctx.bezierCurveTo(496, 318, 260, 472, 260, 472);
       ctx.closePath();
     }
 
@@ -1119,8 +1120,8 @@
 
       new QRCode(hiddenDiv, {
         text: targetUrl,
-        width: 280,
-        height: 280,
+        width: 300,
+        height: 300,
         colorDark: "#8e2849",
         colorLight: "#ffffff",
         correctLevel: QRCode.CorrectLevel.H
@@ -1139,20 +1140,54 @@
           return;
         }
 
+        // Lee los píxeles del QR generado y dibuja solo los módulos oscuros dentro del corazón
+        const tempCanvas = document.createElement("canvas");
+        const size = 300;
+        tempCanvas.width = size;
+        tempCanvas.height = size;
+        const tCtx = tempCanvas.getContext("2d");
+        tCtx.drawImage(sourceEl, 0, 0, size, size);
+        const imgData = tCtx.getImageData(0, 0, size, size).data;
+
         const ctx = heartQrCanvas.getContext("2d");
         ctx.clearRect(0, 0, 520, 520);
 
+        // Fondo rosado suave del corazón
         ctx.save();
         traceHeartPath(ctx);
-        ctx.fillStyle = "#ffffff";
+        ctx.fillStyle = "#fff5f8";
         ctx.fill();
         ctx.clip();
 
-        if (sourceEl) {
-          ctx.drawImage(sourceEl, 115, 105, 290, 290);
+        const qrBoxSize = 310;
+        const offsetX = 105;
+        const offsetY = 95;
+        const step = 4;
+
+        for (let y = 0; y < size; y += step) {
+          for (let x = 0; x < size; x += step) {
+            const idx = (y * size + x) * 4;
+            const r = imgData[idx];
+            const g = imgData[idx + 1];
+            const b = imgData[idx + 2];
+            const isDark = (r + g + b) < 420;
+
+            if (isDark) {
+              const drawX = offsetX + (x / size) * qrBoxSize;
+              const drawY = offsetY + (y / size) * qrBoxSize;
+              const drawW = (step / size) * qrBoxSize + 0.8;
+              const drawH = (step / size) * qrBoxSize + 0.8;
+
+              if (ctx.isPointInPath(drawX + drawW / 2, drawY + drawH / 2)) {
+                ctx.fillStyle = "#8e2849";
+                ctx.fillRect(drawX, drawY, drawW, drawH);
+              }
+            }
+          }
         }
         ctx.restore();
 
+        // Borde definido en forma de corazón
         ctx.save();
         traceHeartPath(ctx);
         ctx.lineWidth = 14;
