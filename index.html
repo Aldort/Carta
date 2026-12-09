@@ -25,6 +25,10 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     html, body {
       width: 100%;
       height: 100%;
@@ -44,27 +48,35 @@
     #ambient-canvas { z-index: 1; }
     #burst-canvas { z-index: 90; }
 
-    /* Bastantes tulipanes y rositas alrededor */
+    /* Bastantes tulipanes alrededor */
     .corner-tulip-img {
       position: fixed;
       z-index: 5;
       pointer-events: none;
-      width: 136px;
-      height: 136px;
+      width: 152px;
+      height: 152px;
       object-fit: contain;
       mix-blend-mode: multiply;
       filter: drop-shadow(0 6px 10px rgba(142, 40, 73, 0.14));
     }
-    .tl-1 { top: 2px; left: 2px; }
-    .tl-2 { top: 88px; left: -12px; width: 102px; height: 102px; transform: rotate(22deg); }
-    .tr-1 { top: 2px; right: 2px; transform: scaleX(-1); }
-    .tr-2 { top: 88px; right: -12px; width: 102px; height: 102px; transform: scaleX(-1) rotate(22deg); }
-    .bl-1 { bottom: 2px; left: 2px; transform: scaleY(-1); }
-    .bl-2 { bottom: 88px; left: -12px; width: 102px; height: 102px; transform: scaleY(-1) rotate(22deg); }
-    .br-1 { bottom: 2px; right: 2px; transform: scale(-1, -1); }
-    .br-2 { bottom: 88px; right: -12px; width: 102px; height: 102px; transform: scale(-1, -1) rotate(22deg); }
+    .tl-1 { top: 0; left: 0; }
+    .tl-2 { top: 98px; left: -14px; width: 120px; height: 120px; transform: rotate(22deg); }
+    .tl-3 { top: 2px; left: 102px; width: 112px; height: 112px; transform: rotate(-18deg); }
 
-    .floating-roses-layer {
+    .tr-1 { top: 0; right: 0; transform: scaleX(-1); }
+    .tr-2 { top: 98px; right: -14px; width: 120px; height: 120px; transform: scaleX(-1) rotate(22deg); }
+    .tr-3 { top: 2px; right: 102px; width: 112px; height: 112px; transform: scaleX(-1) rotate(-18deg); }
+
+    .bl-1 { bottom: 0; left: 0; transform: scaleY(-1); }
+    .bl-2 { bottom: 98px; left: -14px; width: 120px; height: 120px; transform: scaleY(-1) rotate(22deg); }
+    .bl-3 { bottom: 2px; left: 102px; width: 112px; height: 112px; transform: scaleY(-1) rotate(-18deg); }
+
+    .br-1 { bottom: 0; right: 0; transform: scale(-1, -1); }
+    .br-2 { bottom: 98px; right: -14px; width: 120px; height: 120px; transform: scale(-1, -1) rotate(22deg); }
+    .br-3 { bottom: 2px; right: 102px; width: 112px; height: 112px; transform: scale(-1, -1) rotate(-18deg); }
+
+    /* Animaciones de rositas, corazones y dibujitos/personitas */
+    .floating-doodles-layer {
       position: fixed;
       inset: 0;
       z-index: 3;
@@ -72,16 +84,30 @@
       overflow: hidden;
     }
 
-    .rose-float {
+    .doodle-float {
       position: absolute;
-      font-size: 24px;
-      opacity: 0.72;
-      animation: roseDrift 6s ease-in-out infinite;
+      font-size: 26px;
+      opacity: 0.78;
+      animation: doodleDrift 6.5s ease-in-out infinite;
     }
 
-    @keyframes roseDrift {
-      0%, 100% { transform: translateY(0px) rotate(-8deg) scale(1); }
-      50% { transform: translateY(-14px) rotate(10deg) scale(1.08); }
+    @keyframes doodleDrift {
+      0%, 100% { transform: translateY(0px) rotate(-7deg) scale(1); }
+      50% { transform: translateY(-16px) rotate(9deg) scale(1.1); }
+    }
+
+    .intro-roses-top {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      font-size: 22px;
+      margin-bottom: 8px;
+      animation: gentlePulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
     }
 
     #lock-screen {
@@ -105,12 +131,12 @@
     }
 
     .lock-card {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.93);
       border: 2px solid #ffc2d6;
       border-radius: 30px;
-      padding: 28px 22px;
+      padding: 24px 22px;
       width: 100%;
-      max-width: 330px;
+      max-width: 335px;
       text-align: center;
       box-shadow: 0 18px 40px rgba(201, 74, 114, 0.16);
     }
@@ -118,7 +144,7 @@
     .lock-icon {
       width: 46px;
       height: 46px;
-      margin: 0 auto 10px;
+      margin: 0 auto 8px;
       background: var(--pink-soft);
       border-radius: 50%;
       display: flex;
@@ -138,7 +164,7 @@
     .lock-sub {
       font-size: 0.82rem;
       color: #a65c74;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .dots {
@@ -264,7 +290,7 @@
     .section-step {
       min-height: 100vh;
       width: 100%;
-      padding: 72px 22px;
+      padding: 86px 22px 72px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -283,15 +309,15 @@
     .note-wrapper {
       position: relative;
       width: 100%;
-      max-width: 350px;
-      margin: 34px auto;
+      max-width: 360px;
+      margin: 46px auto 24px;
     }
 
     .note-card {
       background: var(--cream);
       border: 2px solid #f5bed0;
       border-radius: 20px;
-      padding: 40px 24px 32px;
+      padding: 46px 24px 34px;
       text-align: center;
       box-shadow: 0 16px 34px rgba(173, 62, 97, 0.16);
       position: relative;
@@ -300,14 +326,14 @@
 
     .paper-tag {
       position: absolute;
-      bottom: -14px;
+      bottom: -15px;
       right: 18px;
       z-index: 3;
       background: #fff3b0;
       color: #7a3b4e;
       font-family: 'Dancing Script', cursive;
-      font-size: 1.15rem;
-      padding: 4px 12px;
+      font-size: 1.18rem;
+      padding: 4px 13px;
       border-radius: 8px;
       border: 1px dashed #e6b86a;
       transform: rotate(-3deg);
@@ -334,42 +360,48 @@
       color: #6e213b;
     }
 
-    /* Dibujitos de Snoopy más grandes */
+    /* Imágenes de Snoopy aún más grandes */
     .snoopy-photo {
       position: absolute;
       z-index: 4;
-      width: 118px;
-      height: 118px;
+      width: 156px;
+      height: 156px;
       object-fit: contain;
       mix-blend-mode: multiply;
       animation: floatSticker 3.2s ease-in-out infinite;
     }
 
-    .st-top-left { top: -66px; left: -18px; }
-    .st-top-right { top: -66px; right: -18px; animation-delay: 0.6s; }
-    .st-bot-left { bottom: -66px; left: -16px; animation-delay: 1.1s; }
-    .st-bot-right { bottom: -66px; right: -16px; animation-delay: 0.4s; }
+    .st-top-left { top: -90px; left: -26px; }
+    .st-top-right { top: -90px; right: -26px; animation-delay: 0.6s; }
+    .st-bot-left { bottom: -90px; left: -24px; animation-delay: 1.1s; }
+    .st-bot-right { bottom: -90px; right: -24px; animation-delay: 0.4s; }
 
     @keyframes floatSticker {
       0%, 100% { transform: translateY(0) rotate(-3deg); }
       50% { transform: translateY(-8px) rotate(3deg); }
     }
 
-    .scroll-hint {
-      margin-top: 64px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--pink-dark);
-      display: flex;
-      flex-direction: column;
+    .press-peque-btn {
+      margin-top: 62px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 2px solid #ff8fb1;
+      background: linear-gradient(135deg, #ffffff, #ffe6ef);
+      color: var(--rose-deep);
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(201, 74, 114, 0.2);
+      display: inline-flex;
       align-items: center;
-      gap: 4px;
-      animation: bounceDown 1.6s infinite;
+      justify-content: center;
+      transition: transform 0.16s ease, background 0.2s ease;
     }
 
-    @keyframes bounceDown {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(7px); }
+    .press-peque-btn:active {
+      transform: scale(0.95);
+      background: var(--pink-soft);
     }
 
     .envelope-container {
@@ -473,8 +505,8 @@
 
     .finale-wrapper {
       position: relative;
-      width: 350px;
-      height: 410px;
+      width: 360px;
+      height: 450px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -484,9 +516,9 @@
 
     .snoopy-behind-photo {
       position: absolute;
-      top: -10px;
-      width: 215px;
-      height: 215px;
+      top: -16px;
+      width: 265px;
+      height: 265px;
       object-fit: contain;
       mix-blend-mode: multiply;
       z-index: 1;
@@ -501,8 +533,8 @@
     .big-heart-photo-box {
       position: relative;
       z-index: 2;
-      width: 325px;
-      height: 300px;
+      width: 340px;
+      height: 315px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -557,7 +589,7 @@
     }
 
     #heart-qr-canvas {
-      max-width: 240px;
+      max-width: 250px;
       width: 100%;
       height: auto;
       margin: 0 auto 14px;
@@ -598,25 +630,32 @@
   <canvas id="ambient-canvas"></canvas>
   <canvas id="burst-canvas"></canvas>
 
-  <!-- Rositas y corazoncitos flotantes -->
-  <div class="floating-roses-layer" aria-hidden="true">
-    <span class="rose-float" style="top: 12%; left: 10%; animation-delay: 0s;">🌹</span>
-    <span class="rose-float" style="top: 22%; right: 12%; animation-delay: 1.2s;">🌷</span>
-    <span class="rose-float" style="top: 44%; left: 6%; animation-delay: 2.1s;">🥀</span>
-    <span class="rose-float" style="top: 58%; right: 8%; animation-delay: 0.8s;">🌹</span>
-    <span class="rose-float" style="top: 76%; left: 14%; animation-delay: 1.7s;">🌷</span>
-    <span class="rose-float" style="top: 84%; right: 16%; animation-delay: 2.6s;">💕</span>
+  <div class="floating-doodles-layer" aria-hidden="true">
+    <span class="doodle-float" style="top: 10%; left: 14%; animation-delay: 0s;">🌹</span>
+    <span class="doodle-float" style="top: 16%; right: 16%; animation-delay: 0.9s;">🌷</span>
+    <span class="doodle-float" style="top: 28%; left: 8%; animation-delay: 1.6s;">👩‍❤️‍👨</span>
+    <span class="doodle-float" style="top: 38%; right: 9%; animation-delay: 2.2s;">🌹</span>
+    <span class="doodle-float" style="top: 52%; left: 7%; animation-delay: 1.1s;">💖</span>
+    <span class="doodle-float" style="top: 64%; right: 11%; animation-delay: 2.7s;">🌷</span>
+    <span class="doodle-float" style="top: 75%; left: 12%; animation-delay: 0.5s;">🌹</span>
+    <span class="doodle-float" style="top: 84%; right: 15%; animation-delay: 1.9s;">🫶</span>
   </div>
 
-  <!-- Bastantes tulipanes en los bordes -->
   <img class="corner-tulip-img tl-1" src="tulipan.png" alt="Tulipán">
   <img class="corner-tulip-img tl-2" src="tulipan.png" alt="Tulipán">
+  <img class="corner-tulip-img tl-3" src="tulipan.png" alt="Tulipán">
+
   <img class="corner-tulip-img tr-1" src="tulipan.png" alt="Tulipán">
   <img class="corner-tulip-img tr-2" src="tulipan.png" alt="Tulipán">
+  <img class="corner-tulip-img tr-3" src="tulipan.png" alt="Tulipán">
+
   <img class="corner-tulip-img bl-1" src="tulipan.png" alt="Tulipán">
   <img class="corner-tulip-img bl-2" src="tulipan.png" alt="Tulipán">
+  <img class="corner-tulip-img bl-3" src="tulipan.png" alt="Tulipán">
+
   <img class="corner-tulip-img br-1" src="tulipan.png" alt="Tulipán">
   <img class="corner-tulip-img br-2" src="tulipan.png" alt="Tulipán">
+  <img class="corner-tulip-img br-3" src="tulipan.png" alt="Tulipán">
 
   <div class="top-controls" id="top-controls">
     <button class="mini-btn" id="btn-qr" title="Ver QR en forma de corazón">💖</button>
@@ -625,6 +664,7 @@
 
   <section id="lock-screen">
     <div class="lock-card" id="lock-card">
+      <div class="intro-roses-top" aria-hidden="true">🌹 🌷 🌹 🌷 🌹</div>
       <div class="lock-icon">🔒</div>
       <div class="lock-title">CARTA SECRETA</div>
       <div class="lock-sub">Ingresa nuestra clave de 4 dígitos</div>
@@ -657,7 +697,7 @@
 
   <main id="story-container">
 
-    <section class="section-step">
+    <section class="section-step" id="step-1">
       <div class="note-wrapper">
         <div class="washi-tape"></div>
         <img class="snoopy-photo st-top-left" src="snoopy-sticker.png" alt="Snoopy">
@@ -672,15 +712,12 @@
             en cada sueño.”
           </p>
         </div>
-        <div class="paper-tag">nota #1 🌷</div>
+        <div class="paper-tag">nota #1 🌹</div>
       </div>
-      <div class="scroll-hint">
-        <span>Desliza hacia abajo</span>
-        <span>⌄</span>
-      </div>
+      <button class="press-peque-btn" data-target="step-2">Sigue bajando peque</button>
     </section>
 
-    <section class="section-step">
+    <section class="section-step" id="step-2">
       <div class="note-wrapper">
         <div class="washi-tape" style="transform: translateX(-50%) rotate(2deg);"></div>
         <img class="snoopy-photo st-top-right" src="snoopy-sticker.png" alt="Snoopy">
@@ -691,15 +728,12 @@
             Ambos me alegran el día, la vida.”
           </p>
         </div>
-        <div class="paper-tag">nota #2 🌹</div>
+        <div class="paper-tag">nota #2 🌷</div>
       </div>
-      <div class="scroll-hint">
-        <span>Sigue bajando</span>
-        <span>⌄</span>
-      </div>
+      <button class="press-peque-btn" data-target="step-3">Sigue avanzando peque</button>
     </section>
 
-    <section class="section-step">
+    <section class="section-step" id="step-3">
       <div class="note-wrapper">
         <div class="washi-tape"></div>
         <img class="snoopy-photo st-top-left" src="snoopy-sticker.png" alt="Snoopy">
@@ -712,13 +746,10 @@
         </div>
         <div class="paper-tag">para siempre 💖</div>
       </div>
-      <div class="scroll-hint">
-        <span>Hay algo más para ti...</span>
-        <span>⌄</span>
-      </div>
+      <button class="press-peque-btn" data-target="step-4">Sigue avanzando peque</button>
     </section>
 
-    <section class="section-step">
+    <section class="section-step" id="step-4">
       <div class="envelope-container" id="envelope-box">
         <div class="envelope-closed" id="envelope-closed">
           <div class="envelope-flap"></div>
@@ -736,13 +767,10 @@
         </div>
       </div>
 
-      <div class="scroll-hint" id="hint-to-finale" style="display:none;">
-        <span>Baja un poquito más...</span>
-        <span>⌄</span>
-      </div>
+      <button class="press-peque-btn" id="hint-to-finale" data-target="step-5" style="display:none;">Sigue bajando peque</button>
     </section>
 
-    <section class="section-step">
+    <section class="section-step" id="step-5">
       <div class="finale-wrapper">
         <img class="snoopy-behind-photo" src="snoopy-final.png" alt="Snoopy">
         <div class="big-heart-photo-box">
@@ -757,7 +785,7 @@
     <div class="qr-box">
       <h3>Código QR Corazón 💖</h3>
       <p>Descárgalo y envíaselo por WhatsApp para que abra esta carta.</p>
-      <canvas id="heart-qr-canvas" width="500" height="500"></canvas>
+      <canvas id="heart-qr-canvas" width="520" height="520"></canvas>
       <div id="hidden-qr" style="display:none;"></div>
       <div class="qr-actions">
         <button class="btn-action btn-pink" id="download-qr">Descargar imagen</button>
@@ -768,7 +796,6 @@
 
   <script>
     const CORRECT_PIN = "0811";
-    // Cambia este número al segundo exacto donde dice "necesito verte donde quiera que estés"
     const START_SECONDS = 0;
 
     let currentInput = "";
@@ -875,15 +902,15 @@
       const palette = ["#ff7aa2", "#ff9ebb", "#ffb3c6", "#f46b96", "#ffd1e1", "#ff5c8a", "#ffc2d6"];
       const blooms = [];
 
-      for (let i = 0; i < 210; i++) {
+      for (let i = 0; i < 240; i++) {
         const angle = Math.random() * Math.PI * 2;
         const distFactor = Math.pow(Math.random(), 0.65);
         blooms.push({
           angle,
           targetDist: distFactor * maxR,
-          size: 20 + Math.random() * 26,
+          size: 21 + Math.random() * 27,
           color: palette[Math.floor(Math.random() * palette.length)],
-          type: Math.random() > 0.4 ? "tulip" : "blossom",
+          type: Math.random() > 0.38 ? "tulip" : "blossom",
           rot: Math.random() * Math.PI * 2,
           delay: distFactor * 0.35
         });
@@ -923,13 +950,13 @@
     resizeCanvases();
     window.addEventListener("resize", resizeCanvases);
 
-    const petals = Array.from({ length: 48 }, () => ({
+    const petals = Array.from({ length: 56 }, () => ({
       x: Math.random() * window.innerWidth,
       y: Math.random() * window.innerHeight,
       r: 5.5 + Math.random() * 6.5,
       speedY: 0.55 + Math.random() * 0.95,
       drift: Math.random() * Math.PI * 2,
-      color: Math.random() > 0.5 ? "rgba(255, 130, 170, 0.52)" : "rgba(255, 182, 203, 0.62)"
+      color: Math.random() > 0.5 ? "rgba(255, 130, 170, 0.54)" : "rgba(255, 182, 203, 0.64)"
     }));
 
     function animatePetals() {
@@ -965,15 +992,25 @@
             entry.target.classList.remove("in-view");
           }
         });
-      }, { threshold: 0.42 });
+      }, { threshold: 0.35 });
 
       steps.forEach(step => observer.observe(step));
     }
 
+    document.querySelectorAll(".press-peque-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.target;
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+    });
+
     document.getElementById("envelope-closed").addEventListener("click", () => {
       document.getElementById("envelope-closed").style.display = "none";
       document.getElementById("letter-opened").style.display = "block";
-      document.getElementById("hint-to-finale").style.display = "flex";
+      document.getElementById("hint-to-finale").style.display = "inline-flex";
     });
 
     const bgMusic = document.getElementById("bg-music");
@@ -1019,6 +1056,18 @@
     const qrModal = document.getElementById("qr-modal");
     const heartQrCanvas = document.getElementById("heart-qr-canvas");
 
+    function traceHeartPath(ctx) {
+      ctx.beginPath();
+      ctx.moveTo(260, 472);
+      ctx.bezierCurveTo(260, 472, 32, 322, 32, 162);
+      ctx.bezierCurveTo(32, 68, 108, 22, 182, 22);
+      ctx.bezierCurveTo(224, 22, 250, 48, 260, 76);
+      ctx.bezierCurveTo(270, 48, 296, 22, 338, 22);
+      ctx.bezierCurveTo(412, 22, 488, 68, 488, 162);
+      ctx.bezierCurveTo(488, 322, 260, 472, 260, 472);
+      ctx.closePath();
+    }
+
     function buildHeartQR() {
       const targetUrl = "https://aldort.github.io/Carta/";
       const hiddenDiv = document.getElementById("hidden-qr");
@@ -1026,8 +1075,8 @@
 
       new QRCode(hiddenDiv, {
         text: targetUrl,
-        width: 240,
-        height: 240,
+        width: 280,
+        height: 280,
         colorDark: "#8e2849",
         colorLight: "#ffffff",
         correctLevel: QRCode.CorrectLevel.H
@@ -1047,37 +1096,32 @@
         }
 
         const ctx = heartQrCanvas.getContext("2d");
-        ctx.clearRect(0, 0, 500, 500);
+        ctx.clearRect(0, 0, 520, 520);
 
-        ctx.fillStyle = "#ffeef4";
-        ctx.fillRect(0, 0, 500, 500);
-
+        // Recorta estrictamente dentro de la forma de corazón
         ctx.save();
-        ctx.beginPath();
-        ctx.moveTo(250, 455);
-        ctx.bezierCurveTo(250, 455, 35, 315, 35, 165);
-        ctx.bezierCurveTo(35, 75, 105, 30, 175, 30);
-        ctx.bezierCurveTo(215, 30, 240, 55, 250, 80);
-        ctx.bezierCurveTo(260, 55, 285, 30, 325, 30);
-        ctx.bezierCurveTo(395, 30, 465, 75, 465, 165);
-        ctx.bezierCurveTo(465, 315, 250, 455, 250, 455);
-        ctx.closePath();
+        traceHeartPath(ctx);
         ctx.fillStyle = "#ffffff";
         ctx.fill();
-        ctx.lineWidth = 12;
-        ctx.strokeStyle = "#ff7aa2";
-        ctx.stroke();
         ctx.clip();
 
         if (sourceEl) {
-          ctx.drawImage(sourceEl, 130, 125, 240, 240);
+          ctx.drawImage(sourceEl, 115, 105, 290, 290);
         }
         ctx.restore();
 
+        // Borde rosado definido en forma de corazón
+        ctx.save();
+        traceHeartPath(ctx);
+        ctx.lineWidth = 14;
+        ctx.strokeStyle = "#ff5c8a";
+        ctx.stroke();
+        ctx.restore();
+
         ctx.fillStyle = "#c94a72";
-        ctx.font = "bold 22px Quicksand, sans-serif";
+        ctx.font = "bold 20px Quicksand, sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText("Escanea para abrir ❤️", 250, 482);
+        ctx.fillText("Escanea para abrir ❤️", 260, 504);
       }
 
       setTimeout(renderWhenReady, 120);
